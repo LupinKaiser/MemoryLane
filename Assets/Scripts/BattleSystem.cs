@@ -21,6 +21,9 @@ public class BattleSystem : MonoBehaviour
 
     public event Action<bool> OnBattleOver;
 
+    [Header("Encounter Pool")]
+    [SerializeField] List<EnemyBase> possibleEnemies;
+
     BattleState state;
     int currentAction;
     int currentMove;
@@ -35,24 +38,36 @@ public class BattleSystem : MonoBehaviour
     {
         state = BattleState.Start;
 
+        AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
+
         // Setup player
         playerUnit.Setup();
         playerHud.SetData(playerUnit);
 
-        // Setup all enemies in the list
+        // Copy the pool so we can remove picked enemies without modifying the Inspector list
+        List<EnemyBase> availableEnemies = new List<EnemyBase>(possibleEnemies);
+
         for (int i = 0; i < enemyUnits.Count; i++)
         {
-            enemyUnits[i].Setup();
-            enemyHuds[i].SetData(enemyUnits[i]);
-            // Optional: activate UI game objects if they were hidden
+
+            // Pick a random index from the remaining unique enemies
+            int randomIndex = UnityEngine.Random.Range(0, availableEnemies.Count);
+            EnemyBase pickedEnemy = availableEnemies[randomIndex];
+
+            // Remove it so the next slot cannot pick the same enemy
+            availableEnemies.RemoveAt(randomIndex);
+
+
+
             enemyUnits[i].gameObject.SetActive(true);
             enemyHuds[i].gameObject.SetActive(true);
-        }
 
-        dialogBox.SetMoveNames(playerUnit.Enemy.Moves);
-        Debug.Log("Battle Starts");
+            enemyUnits[i].Setup(pickedEnemy, 1);
+            enemyHuds[i].SetData(enemyUnits[i]);
+        }  
 
-        yield return dialogBox.TypeDialog("Wild enemies appeared.");
+            dialogBox.SetMoveNames(playerUnit.Enemy.Moves);
+        yield return dialogBox.TypeDialog($"Enemies appeared!");
         PlayerAction();
     }
 
@@ -98,17 +113,21 @@ public class BattleSystem : MonoBehaviour
         var move = playerUnit.Enemy.Moves[currentMove];
         var targetEnemyUnit = enemyUnits[currentTarget];
 
-        Debug.Log($"Player attacked enemy {currentTarget}");
+        
         yield return dialogBox.TypeDialog($"The player used {move.Base.Name}.");
+        AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
         yield return new WaitForSeconds(1f);
 
         bool isFainted = targetEnemyUnit.Enemy.TakeDamage(move, playerUnit.Enemy);
+        AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
         enemyHuds[currentTarget].UpdateHP();
         playerHud.UpdateHP();
+
 
         if (isFainted)
         {
             yield return dialogBox.TypeDialog($"{targetEnemyUnit.Enemy.Base.Name} was Defeated.");
+            AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
             targetEnemyUnit.gameObject.SetActive(false); // Hide fainted enemy sprite
             enemyHuds[currentTarget].gameObject.SetActive(false); // Hide fainted enemy UI
             yield return new WaitForSeconds(1f);
@@ -128,6 +147,7 @@ public class BattleSystem : MonoBehaviour
         if (allEnemiesDefeated)
         {
             yield return dialogBox.TypeDialog("All enemies defeated!");
+            AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
             SavingSystem.i.Save("saveSlot1");
             OnBattleOver(true);
         }
@@ -148,17 +168,20 @@ public class BattleSystem : MonoBehaviour
             // Skip enemies that are already dead
             if (enemyUnits[i].Enemy.IsFainted) continue;
 
-            Debug.Log($"Enemy {i} attacked");
-            var move = enemyUnits[i].Enemy.GetRandomMove();
+            
+            var move = enemyUnits[i].Enemy.ChooseMove(playerUnit.Enemy);
             yield return dialogBox.TypeDialog($"{enemyUnits[i].Enemy.Base.Name} used {move.Base.Name}.");
+            AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
             yield return new WaitForSeconds(1f);
 
             bool isPlayerFainted = playerUnit.Enemy.TakeDamage(move, enemyUnits[i].Enemy);
+            AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
             playerHud.UpdateHP();
 
             if (isPlayerFainted)
             {
                 yield return dialogBox.TypeDialog("The player was defeated");
+                AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
                 yield return new WaitForSeconds(2f);
                 SavingSystem.i.Load("saveSlot1");
                 OnBattleOver(false);
@@ -204,6 +227,7 @@ public class BattleSystem : MonoBehaviour
             if (currentAction == 0)
             {
                 PlayerMove();
+                AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
             }
             else if (currentAction == 1)
             {
@@ -237,7 +261,17 @@ public class BattleSystem : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Z))
         {
+            var selectedMove = playerUnit.Enemy.Moves[currentMove];
+            if (IsSelfTargetMove(selectedMove))
+            {
+                dialogBox.EnableMoveSelector(false);
+                dialogBox.EnableDialogText(true);
+                StartCoroutine(PerformPlayerMove());
+            }
+            else
+            {
                 StartTargetSelection();
+            }
         }
        
     }
@@ -246,8 +280,6 @@ public class BattleSystem : MonoBehaviour
     void HandleTargetSelection()
     {
         int totalEnemies = enemyUnits.Count;
-
-        
 
 
         if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.LeftArrow))
@@ -270,10 +302,18 @@ public class BattleSystem : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Z))
         {
             StartCoroutine(PerformPlayerMove());
+            AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
         }
         else if (Input.GetKeyDown(KeyCode.X)) // Press 'X' to go back to Move Selector
         {
             PlayerMove();
+            AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
         }
+    }
+
+    bool IsSelfTargetMove(Move move)
+    {
+        string moveName = move.Base.Name; // Use move.Base.name if your MoveBase uses lowercase
+        return moveName == "Boost" || moveName == "Protect" || moveName == "Heal";
     }
 }

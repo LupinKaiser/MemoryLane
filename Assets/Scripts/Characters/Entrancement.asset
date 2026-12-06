@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 915eab40f558cd240bb9a2ad224d4e6b, type: 3}
+  m_Name: Entrancement
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBase
+  Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  type: 2
+  Unitname: Entrancement
+  Level: 1
+  health: 10
+  maxHealth: 10
+  damage: 0
+  defense: 0
+  anger: 1
+  sadness: 0
+  joy: 0
+  love: 0
+  fear: 0
+  surprise: 3
+  aiType: 8
+  learnableMoves:
+  - moveBase: {fileID: 11400000, guid: 1c6f771c1dd9324489a55487e31fbe89, type: 2}
+    moveType: 2
+    level: 0
+  - moveBase: {fileID: 11400000, guid: 77d8906337b2946418d7fc2b03a9c72c, type: 2}
+    moveType: 5
+    level: 0

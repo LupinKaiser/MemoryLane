@@ -6,13 +6,64 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Test_Room.unity
+    path: Assets/Scenes/Main Menu.unity
+    guid: 2e8b467a2d0c6e348812942565c881bd
+  - enabled: 1
+    path: Assets/Scenes/Level 1.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
+    path: Assets/Scenes/Level 2.unity
+    guid: 4bcc89fd181ba9745ab215b8a432e686
+  - enabled: 1
+    path: Assets/Scenes/Level 3.unity
+    guid: 55c5db11a8a039248b574b12d23cb61a
+  - enabled: 1
+    path: Assets/Scenes/Level 4.unity
+    guid: 4d30d1301d95786409331e5723891e0d
+  - enabled: 1
+    path: Assets/Scenes/Final Boss.unity
+    guid: 11ac3cbc2a35e42488178eebf3f78d86
   - enabled: 0
     path: Assets/Scenes/BattleScene.unity
     guid: 988b136469aee62478a9f1ff41ad3f04
   - enabled: 1
-    path: Assets/Scenes/Test_Room 2.unity
-    guid: 11ac3cbc2a35e42488178eebf3f78d86
+    path: Assets/Scenes/DebugHub.unity
+    guid: c93e62f1215a7914eb4f00d6b4c417fb
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom/Fury.unity
+    guid: 7ba84bd7bfcacfa4892095572a65757c
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom/Frighten.unity
+    guid: 7a7b06564464cd44e962bdba481f5b3d
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom/Ire.unity
+    guid: 82d2c288abb00cb4b9af528681da9374
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom/Nostalgia.unity
+    guid: 132f2989e704508449ca9a45c1e5a525
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom/Envy.unity
+    guid: 26b9df718bf55354495587c1263577d1
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom/Entrancement.unity
+    guid: c218131d318dbc34f82af5b359374140
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom/Disgust.unity
+    guid: e9e30b1f193c8bc46924deb740baa386
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom/Confusion.unity
+    guid: f6490becf131a304eb99456857fa00e5
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom/Boredom.unity
+    guid: fa7728596d871544b9f922d122abde80
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom/Awe.unity
+    guid: b49fbcafbf905684d84eb7ad8a9fbc90
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom/Amusement.unity
+    guid: a9411a815c80e2d4fb39eeea18231409
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom/Adoration.unity
+    guid: 177b1dfc363a73640a623c8547fe3571
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 99f9c9493070a9d4c979a8fec7c5a8d3, type: 2}

@@ -16,16 +16,39 @@ public class EnemyBase : ScriptableObject
     [SerializeField] public int health;
     [SerializeField] public int maxHealth;
     [SerializeField] public int damage;
+    [SerializeField] public int defense;
 
-    
+    [SerializeField]
+    public int anger = 0;
+    public int sadness = 0;
+    public int joy = 0;
+    public int love = 0;
+    public int fear = 0;
+    public int surprise = 0;
+
+    public enum EnemyAIType
+    {
+        Confusion,     
+        Fury,
+        Amusement,
+        Boredom,
+        Awe,
+        Adoration,
+        Disgust,
+        Envy,
+        Entrancement,
+        Nostalgia,
+        Ire,
+        Frighten,
+        FinalBoss
+    }
+
+    // Inside your EnemyBase class:
+    [SerializeField] EnemyAIType aiType;
+    public EnemyAIType AIType => aiType;
 
     [SerializeField] List<LearnableMove> learnableMoves;
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
 
     public enum EmoType
     {
@@ -34,7 +57,7 @@ public class EnemyBase : ScriptableObject
         Love,
         Joy,
         Fear,
-        Suprise,
+        Surprise,
         None
     }
 
@@ -58,6 +81,11 @@ public class EnemyBase : ScriptableObject
         get { return damage; }
     }
 
+    public int Defense
+    { 
+        get { return defense; } 
+    }
+
     public EmoType Type
     {
         get { return type; }
@@ -68,7 +96,34 @@ public class EnemyBase : ScriptableObject
         get { return learnableMoves; }
     }
 
+    public int Anger
+    {
+        get { return anger; }
+    }
 
+    public int Sadness
+    {
+        get { return sadness; }
+    }
+
+    public int Joy
+    {
+        get { return joy; }
+    }
+
+    public int Love
+    {
+        get { return love; }
+    }
+
+    public int Fear
+    {
+        get { return fear; }
+    }
+    public int Surprise
+    {
+        get { return surprise; }
+    }
 
     [System.Serializable]
     public class LearnableMove

@@ -26,6 +26,8 @@ public class PlayerController : MonoBehaviour, ISavable
 
         // 2. Add them to our permanent list
         cachedObjects.AddRange(foundObjects);
+
+        SavingSystem.i.Save("saveSlot1");
     }
 
     // Update is called once per frame
@@ -34,7 +36,6 @@ public class PlayerController : MonoBehaviour, ISavable
         moveInput.x = Input.GetAxis("Horizontal");
         moveInput.y = Input.GetAxis("Vertical");
         moveInput.Normalize();
-
         RB.linearVelocity = new Vector3(moveInput.x * moveSpeed, RB.linearVelocity.y, moveInput.y * moveSpeed);
     }
 
@@ -42,6 +43,7 @@ public class PlayerController : MonoBehaviour, ISavable
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
+            AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
             OnEncountered();
             collision.gameObject.SetActive(false);
         }

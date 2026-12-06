@@ -12,12 +12,18 @@ public class BattleUnit : MonoBehaviour
    
     public Enemy Enemy;
 
+    // Call this for the player (uses Inspector values)
     public void Setup()
     {
         Enemy = new Enemy(_base, level);
-        Debug.Log(Enemy.HP);
-        
-        GetComponent<SpriteRenderer>().sprite = Enemy.Base.Sprite;
-       
+        // Set sprite/UI here as you normally do
+    }
+
+    // Overload: Call this for enemies pulled from your pool
+    public void Setup(EnemyBase enemyBase, int enemyLevel)
+    {
+        _base = enemyBase;
+        level = enemyLevel;
+        Setup();
     }
 }

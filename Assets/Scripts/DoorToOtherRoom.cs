@@ -12,6 +12,7 @@ public class DoorToOtherRoom : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
+           AudioManager.Instance.Play(AudioManager.SoundType.TestSound);
            playerg.SetActive(false);
            player.position = destination.position;
            playerg.SetActive(true);

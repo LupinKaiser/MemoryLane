@@ -12,12 +12,12 @@ public class BattleHUD : MonoBehaviour
     public void SetData(BattleUnit enemy)
     {
         hp = enemy;
-        hpBar.SetHP((float)enemy.Enemy.HP / enemy.Enemy.MaxHP);
+        hpBar.SetHP((float)enemy.Enemy.currentHP / enemy.Enemy.MaxHP);
     }
 
     public void UpdateHP()
     {
-        hpBar.SetHP((float)hp.Enemy.HP / hp.Enemy.MaxHP);
+        hpBar.SetHP((float)hp.Enemy.currentHP / hp.Enemy.MaxHP);
     }
 }
 
